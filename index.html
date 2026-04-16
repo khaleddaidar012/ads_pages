@@ -18,18 +18,26 @@
       padding: 16px;
     }
 
-    .logo {
-      width: 90px;
-      height: 90px;
-      margin: 20px auto;
-      background: #000;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: float 3s ease-in-out infinite;
-      box-shadow: 0 0 25px rgba(56,189,248,0.5);
-    }
+.logo {
+  width: 70px;
+  height: 70px;
+  margin: 20px auto;
+  background: #000;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 0 25px rgba(56,189,248,0.5);
+  overflow: hidden;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
 
     @keyframes float {
       0% { transform: translateY(0); }
