@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Wave</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg,#020617,#0f172a);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      margin: 20px auto;
+      background: #000;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 3s ease-in-out infinite;
+      box-shadow: 0 0 25px rgba(56,189,248,0.5);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      font-size: 14px;
+      color: #38bdf8;
+      margin: 10px 0 6px;
+      font-weight: bold;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .card {
+      background: rgba(30,41,59,0.8);
+      backdrop-filter: blur(10px);
+      padding: 14px;
+      margin-bottom: 12px;
+      border-radius: 16px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+
+    .pkg-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pkg-main { font-weight: bold; }
+    .pkg-sub { font-size: 12px; color: #94a3b8; }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+    }
+
+    .total {
+      position: sticky;
+      bottom: 0;
+      background: #020617;
+      padding: 12px;
+      border-top: 1px solid #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #25D366;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary { background: #3b82f6; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="logo"><img src="./logo.jpg" alt=""></div>
+
+  <h1>Code Wave</h1>
+  <p class="subtitle">ابني باقتك بنفسك وابدأ تحقق نتائج 🔥<br>اعمل اعلان يستهدف الناس المهتمة بالمنتج بتاعك 🤝</p>
+
+  <div class="step">1- اكتب عاوز تعمل اعلانات عن ايه</div>
+  <input id="productInput" class="input-box" placeholder="عاوز تعمل إعلانات عن ايه ؟" />
+
+  <div class="step">2- اختار الباقة</div>
+  <div class="card">
+    <h3>باقات الإعلانات</h3>
+
+    <label><div class="pkg-text"><span class="pkg-main">500</span><span class="pkg-sub">400 رصيد + 100 خدمة</span></div><input type="checkbox" class="pkg" value="500"></label>
+    <label><div class="pkg-text"><span class="pkg-main">1000</span><span class="pkg-sub">800 رصيد + 150 خدمة</span></div><input type="checkbox" class="pkg" value="1000"></label>
+    <label><div class="pkg-text"><span class="pkg-main">2000</span><span class="pkg-sub">1600 رصيد + 250 إدارة</span></div><input type="checkbox" class="pkg" value="2000"></label>
+    <label><div class="pkg-text"><span class="pkg-main">3000</span><span class="pkg-sub">2400 رصيد + 300 إدارة</span></div><input type="checkbox" class="pkg" value="3000"></label>
+    <label><div class="pkg-text"><span class="pkg-main">4000</span><span class="pkg-sub">3200 رصيد + 400 إدارة</span></div><input type="checkbox" class="pkg" value="4000"></label>
+    <label><div class="pkg-text"><span class="pkg-main">5000</span><span class="pkg-sub">4000 رصيد + 500 إدارة</span></div><input type="checkbox" class="pkg" value="5000"></label>
+    <label><div class="pkg-text"><span class="pkg-main">10000</span><span class="pkg-sub">8000 رصيد + 750 إدارة</span></div><input type="checkbox" class="pkg" value="10000"></label>
+
+  </div>
+
+  <div class="step">3- اختار الإضافات</div>
+  <div class="card">
+    <h3>إضافات</h3>
+    <label><span>كتابة محتوى إعلاني جذاب (50)</span><input type="checkbox" class="extra" value="50"></label>
+    <label><span>تصميم لوجو احترافي (100)</span><input type="checkbox" class="extra" value="100"></label>
+    <label><span>صور إعلانية احترافية (150)</span><input type="checkbox" class="extra" value="150"></label>
+    <label><span>Landing Page (صفحة هبوط لعرض منتجات وزيادة البيع) (400)</span><input type="checkbox" class="extra" value="400"></label>
+  </div>
+
+  <div class="step">4- ابعت الاوردر</div>
+  <div class="total">
+    الإجمالي: <span id="total">0</span> جنيه
+
+    <button onclick="sendWhatsApp()">اطلب عن طريق الواتساب</button>
+    <button class="btn-secondary" onclick="sendMessenger()">رسائل الصفحة</button>
+  </div>
+</div>
+
+<footer>
+  Code Wave | 📞 01061352875
+</footer>
+
+<script>
+function calcTotal() {
+  let total = 0;
+
+  document.querySelectorAll('input:checked').forEach(el => {
+    total += parseInt(el.value) || 0;
+  });
+
+  document.getElementById('total').innerText = total;
+  return total;
+}
+
+function getSelected(type) {
+  let arr = [];
+  document.querySelectorAll(type + ':checked').forEach(el => {
+    arr.push(el.parentElement.innerText.trim());
+  });
+  return arr;
+}
+
+function sendWhatsApp() {
+  let product = document.getElementById('productInput').value || "---";
+  let pkgs = getSelected('.pkg');
+  let extras = getSelected('.extra');
+
+  let msg = `السلام عليكم\nانا عاوز اعمل اعلان لـ: ${product}\n`;
+
+  if (pkgs.length) msg += `عاوز باقة: ${pkgs.join(" , ")}\n`;
+  if (extras.length) msg += `وعاوز اضيف: ${extras.join(" , ")}\n`;
+
+  msg += `الإجمالي: ${calcTotal()} جنيه`;
+
+  window.open(`https://wa.me/201061352875?text=${encodeURIComponent(msg)}`);
+}
+
+function sendMessenger() {
+  let product = document.getElementById('productInput').value || "---";
+  let pkgs = getSelected('.pkg');
+  let extras = getSelected('.extra');
+
+  let msg = `السلام عليكم\nانا عاوز اعمل اعلان لـ: ${product}\n`;
+
+  if (pkgs.length) msg += `عاوز باقة: ${pkgs.join(" , ")}\n`;
+  if (extras.length) msg += `وعاوز اضيف: ${extras.join(" , ")}\n`;
+
+  msg += `الإجمالي: ${calcTotal()} جنيه`;
+
+  let link = "YOUR_PAGE_LINK";
+  window.open(link + encodeURIComponent(msg));
+}
+
+document.querySelectorAll('input').forEach(i => i.addEventListener('change', calcTotal));
+</script>
+
+</body>
+</html>
